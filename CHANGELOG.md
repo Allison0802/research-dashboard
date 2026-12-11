@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Import root-level `WORKLOG.md` entries and `STATUS.md` snapshots from admitted
+  projects during sync.
+
 ## 0.3.0
 
 - Add domain tabs generated from arbitrary registered domains and a separate

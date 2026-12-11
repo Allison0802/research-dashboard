@@ -46,14 +46,27 @@ your own scheduler can run normal sync at an appropriate interval.
 
 ## Dated project logs
 
-Sync reads `PROJECT_LOG.md`, `project_reports/PROJECT_LOG.md`, `CHANGES.md`, and
-`CHANGELOG.md`. Entries use `## YYYY-MM-DD — title`. Optional `### Current step`,
-`### Purpose`, and `### Next step` sections become a concise progress summary.
+Sync reads `PROJECT_LOG.md`, `project_reports/PROJECT_LOG.md`, `CHANGES.md`,
+`CHANGELOG.md`, `WORKLOG.md`, and `STATUS.md` at registered roots of admitted
+projects. The first four logs use `## YYYY-MM-DD — title`. Optional
+`### Current step`, `### Purpose`, and `### Next step` sections become a concise
+progress summary.
 Multiline qualifications remain intact. The original source text and date are
 preserved, and unchanged entries are not imported twice. Same-day entries are
 grouped without guessing within-day order. The display shows a source date;
 UTC midnight is only a storage-ordering convention. Importing a log does not
 independently validate its analytical claims.
+
+`WORKLOG.md` is an append-only log with the newest entries first. Use
+`## YYYY-MM-DD` or `## YYYY-MM-DD (label)` and `- Did:` or `- Decided:` items.
+Sync imports all entries from the newest date as one event. A single entry
+uses its label or first Did/Decided item as the event title.
+
+`STATUS.md` is a snapshot updated in place. Use a line such as
+`**State:** Active · _updated 2026-12-10_`. Sync reads the lead paragraph and
+the `## Waiting on`, `## Aim`, and `## Next steps` sections. Changes to the
+State line or any of this content produce a new event. Sync reports the State
+text as an observation and never applies it to the project.
 
 ## Incoming activity
 
